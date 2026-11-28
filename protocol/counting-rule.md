@@ -1,6 +1,6 @@
 # Counting rule (locked)
 
-This file documents the counting rule used to define what qualifies as a parked civilian passenger car in a sampled still. The released CSV also contains preliminary AI-assisted count fields; those fields are not human measurements and are not used in the Part 2 model or held-out test.
+This file documents the counting rule used to define what qualifies as a parked civilian passenger car in a sampled still. Car counts were not collected; this file is the written rule only.
 
 Count a vehicle only when it is:
 - a civilian passenger car, SUV/crossover, minivan, wagon/hatchback, or light-duty pickup;

@@ -14,7 +14,7 @@ The data files are not committed to git. They are assets on the public GitHub re
 
 | File | What it is | SHA-256 |
 | --- | --- | --- |
-| `clip-log.csv` | 20 clip rows: identifiers, session, clarity, measured review time, planning fields, and preliminary AI-assisted count fields | `04f9a869dd29f868da53fc15173f7762b03343dfbd1cb16932f6e9a1464b4827` |
+| `clip-log.csv` | 20 clip rows: identifiers, session, clarity, measured review time, and planning fields | `04f9a869dd29f868da53fc15173f7762b03343dfbd1cb16932f6e9a1464b4827` |
 | `frames.zip` | 240 plate-blurred JPGs under `frames/C01/…` through `frames/C20/…` | `0f47aff1824cdd28ed2a6ba083fc4501a3d6b08950b6d939a771af4591411c45` |
 
 Download from the project root:
@@ -41,11 +41,10 @@ shasum -a 256 data/clip-log.csv data/frames.zip
 | `Clarity` | `clear`, `moderately unclear`, or `very unclear` |
 | `review_time_sec_measured` | Human timed review seconds; this is the outcome used for the hypothesis test |
 | `review_time_sec_simulated` | Planning estimate only; it assumes the hypothesis and is **not** used to test it |
-| `t00` … `t55`, `Car count median` | Preliminary AI-assisted count fields from the working table; they are **not human measurements and are not used in the Part 2 model or held-out test** |
 | `Interruption sec` | Paused interruption time, excluded from measured review time |
-| `Notes` | Provenance / close-call notes |
+| `Notes` | Provenance / close-call notes; blank for every clip |
 
-Empty cells mean "not measured", not zero.
+Empty cells mean "not measured", not zero. Car counts were not collected, so the table has no count columns.
 
 ## How the data were collected
 
@@ -53,7 +52,7 @@ Empty cells mean "not measured", not zero.
 2. **Frames.** Stills were sampled at 0, 5, …, 55 seconds. License plates in the published sampled frames were blurred automatically; plate text was not stored.
 3. **Timing.** One reviewer reviewed the 12 sampled frames per clip and timed the review task. Interruptions were logged separately and excluded from review time.
 4. **Clarity.** Clarity used three labels: clear, moderately unclear, very unclear.
-5. **Preliminary AI-assisted counts.** The released working table contains AI-assisted per-frame count fields. These are retained for provenance only and are not used to test the clarity/review-time hypothesis.
+5. **Counts.** Car counts were not collected for this dataset. `protocol/counting-rule.md` is kept as the written rule for the review task.
 
 ## Provenance and limitations
 
