@@ -1,111 +1,112 @@
 ---
-title: "Image Clarity for Review-Time Planning"
-subtitle: "AII 600 Final Project. Hypothesis: clarity predicts review time better than the training-set mean."
-author: "Abhimanyu Kushwaha · Tariq Shinwari · David"
-# Class meeting: Wednesday, Dec 2, 2026, 7:20 PM ET (Abhi wrote 1920).
+title: "Image clarity for Review-Time planning"
+author: "Abhimanyu Kushwaha · Tariq Shinwari · David Hong"
+# Class meeting: Wednesday, Dec 2, 2026, 7:20 PM ET.
 date: "2026-12-02T19:20:00"
 date-format: "dddd, MMM D, YYYY, h:mm A [ET]"
 format:
   revealjs:
+    title-slide: false
     embed-resources: true
     slide-number: true
     width: 1280
     height: 720
     margin: 0.06
     center: false
-    fontsize: 30px
-    include-in-header:
-      text: |
-        <style>
-        .reveal .slides section { text-align: left; }
-        .reveal .title-slide { text-align: center; }
-        .reveal h2 { margin-bottom: 0.15em; }
-        .reveal h3 { margin-top: 0; font-weight: 550; }
-        .reveal p { margin-top: 0.25em; margin-bottom: 0.25em; }
-        .reveal ul { margin-top: 0.15em; }
-        .reveal li { margin-bottom: 0.15em; }
-        .reveal .eq {
-          text-align: center;
-          font-weight: 650;
-          font-size: 1.12em;
-          background: #f4f1ea;
-          padding: 0.28em 0.45em;
-          border-radius: 10px;
-          margin: 0.35em 0;
-        }
-        .reveal table { margin: 0.25em auto 0.35em; font-size: 0.9em; }
-        .reveal .note { font-size: 0.82em; }
-        .reveal .hero { font-size: 1.35em; font-weight: 700; margin: 0.1em 0; }
-        </style>
 ---
 
-## Action
+## AII 600 FINAL PROJECT
 
-### Schedule each clip from clarity, not from 70.4 s
+### Image clarity for Review-Time planning
 
-::: {.eq}
-review time = 40.45 + 16.64 × clarity score
-:::
+Hypothesis: Can clarity beat one average time for every one-minute clip?
 
-Clear = 1, moderately unclear = 2, very unclear = 3.
+- 20 clips
+- 240 sampled frames
+- 5 held out
 
-Base case: **\$30/hour**, and underestimation costs **1.5×** overestimation. Add about **2.1 s**.
+| CLEAR | MODERATE | VERY UNCLEAR |
+|---|---|---|
+| 59 s | 76 s | 92 s |
 
-| Clarity | Planning time (about) |
-|---|---:|
-| Clear | **59 s** |
-| Moderately unclear | **76 s** |
-| Very unclear | **92 s** |
+· Abhimanyu Kushwaha   ·   Tariq Shinwari   ·   David Hong
 
-::: {.note}
-Similar footage only. Per-clip staffing, not a better quote for every batch.
-:::
+DATA & PROTOCOL · BUSINESS DECISION · MODEL & EVALUATION
 
-## Reason
+## ACTION
 
-### On held-out clips, clarity beat the training-set mean
+### Schedule by clarity — not one average.
 
-:::: {.columns}
-::: {.column width="46%"}
-- Baseline MAE: **12.92 s**
-- Clarity-model MAE: **4.93 s**
-- Absolute error down about **62%**
-- Business loss, 5 clips: **\$0.688 → \$0.271** (about **61%** lower)
-:::
-::: {.column width="54%"}
-![](fig/business_loss_sensitivity.png)
-:::
-::::
+Use the model as a clip-level planning rule for footage similar to this sample.
 
-::: {.note}
-Preferred at \$20, \$30, and \$45/hour, and at underestimation penalties from 1× to 2×. The chart is the \$30/hour slice.
-:::
+| CLEAR | MODERATELY UNCLEAR | VERY UNCLEAR |
+|---|---|---|
+| 59 seconds | 76 seconds | 92 seconds |
 
-## Risk
+OLD BASELINE · 70.4 s FOR EVERY CLIP
 
-### Largest held-out miss: 9.3 seconds
+Review time = 40.45 + 16.64 × clarity score
 
-::: {.hero}
-About \$0.12 of weighted loss on that one clip.
-:::
+Base Case: $30/hr. Underestimation costs 1.5x Overestimation. Adds about +-2.1s
 
-All 5 held-out clips sat inside the approximate 90% prediction intervals. Five clips is too small to treat that as calibration.
+## REASON
 
-- **20 clips**, **5 held out**; one reviewer; one evening; one scene type
-- Only **2 very-unclear** clips
-- Clarity was rated **after timing**, not before
-- **Car counts were not collected**
+### Held-out prediction error fell ~62%.
 
-**Do not use this yet for a new reviewer or a new kind of footage.**
+Five clips were kept out of fitting and used only for evaluation.
 
-## Value
+MEAN-TIME BASELINE: 12.92 s MAE on held-out clips
 
-### Less error was worth about \$0.083 per clip
+→
 
-**\$0.416** less business loss across the 5 held-out clips, which is **\$0.083 per clip**.
+CLARITY MODEL: 4.93 s MAE on held-out clips
 
-If that same gap held for **1,000 similar clips**, the scenario is about **\$83** less estimation loss.
+BETTER ON 4 OF 5 HELD-OUT CLIPS
 
-::: {.note}
-A scenario extrapolation, not a demonstrated saving. The next useful data are blind clarity ratings, more clips, and more reviewers.
-:::
+ABSOLUTE ERROR BY HELD-OUT CLIP
+
+- C03: 12.6 / 9.3 s
+- C07: 22.6 / 2.6 s
+- C16: 0.6 / 2.7 s
+- C17: 19.4 / 6.1 s
+- C20: 9.4 / 3.9 s
+
+BUSINESS LOSS: $0.688 → $0.271, 61% lower
+
+Preferred across $20–$45/hr and 1×–2× underestimation penalties
+
+## RISK
+
+### Promising — but narrow evidence
+
+LARGEST UNDERESTIMATION: 9.3 s, held-out model miss
+
+WEIGHTED LOSS: ≈ $0.12, for that one clip
+
+PREDICTION INTERVAL: 5 / 5, inside approx. 90% intervals
+
+- 20 clips — sparse hardest category
+- 1 reviewer — one scene type · dusk/night
+- 1 evening — only 5 held out
+- 2 very-unclear
+- Clarity rated after timing
+
+DO NOT GENERALIZE YET
+
+## VALUE
+
+### Less wrong = lower planning loss.
+
+Translate prediction error into the unit that matters for the staffing decision.
+
+BASE BUSINESS LOSS: $0.688 → $0.271, ≈ 61% lower
+
+PER CLIP: ≈ $0.083, scenario loss reduction
+
+1,000 SIMILAR CLIPS: ≈ $83, scenario extrapolation
+
+NOT PROVEN SAVINGS
+
+BLIND RATINGS: remove timing-order bias → MORE CLIPS: strengthen rare categories → MORE REVIEWERS: test generalization
+
+Simple clarity signal. Measurable clip-level value. Honest limits.
