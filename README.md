@@ -10,7 +10,7 @@ We test whether image clarity predicts the time needed to review one-minute clip
 
 - Abhimanyu Kushwaha - @abhikushhh
 - Tariq Shinwari - @Tariqshinwar
-- David - @marscandothis555-cmyk
+- David Hong - @marscandothis555-cmyk
 
 ## Main result
 
