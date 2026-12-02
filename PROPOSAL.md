@@ -4,7 +4,7 @@
 Project Members:
 * Abhimanyu Kushwaha
 * Tariq Shinwari
-* David
+* David Hong
 
 ## Hypothesis
 
